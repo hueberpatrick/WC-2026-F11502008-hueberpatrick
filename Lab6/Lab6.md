@@ -659,24 +659,26 @@ Label every message with the evidence you recorded for it: a UE log line number 
 
 ![NTN message sequence chart based on our experiment](images/task5-ntn-msc.png)
 
+
 ```mermaid
 sequenceDiagram
     participant UE
     participant gNB
-    Note over UE,gNB: LEO 600 km, DL delay 18.885125 ms, Doppler +57.341459 kHz (UE lines 71, 87)
-    Note over UE: Initial synchronization PCI 0 (UE line 100)
-    gNB-->>UE: MIB (PCAP frame 1)
-    gNB-->>UE: SIB1 (PCAP frame 2)
-    gNB-->>UE: SIB19 (PCAP frame 18; UE line 110)
-    Note over UE: K-offset 40 ms (UE line 113)
-    UE->>gNB: Msg1 PRACH preamble 48 (UE line 1618; PCAP 15698)
-    gNB-->>UE: Msg2 RAR RAPID 48, Temporary C-RNTI 0xFF90 (PCAP 15699)
-    UE->>gNB: Msg3 RRCSetupRequest (PCAP 15705)
-    gNB-->>UE: Msg4 RRCSetup / Contention Resolution (PCAP 15706)
-    Note over UE: NR_RRC_CONNECTED (UE line 1628)
-    UE-->>gNB: RRCSetupComplete generated (UE line 1630; no decoded packet in PCAP)
-    Note over gNB: gNB later removes 0xFF90 after uplink failure (gNB lines 3053-3056)
+    Note over UE,gNB: LEO 600 km, DL delay 18.885 ms, Doppler 57.341 kHz
+    Note over UE: Initial synchronization, PCI 0, log line 100
+    gNB-->>UE: MIB, PCAP frame 1
+    gNB-->>UE: SIB1, PCAP frame 2
+    gNB-->>UE: SIB19, PCAP frame 18
+    Note over UE: K-offset 40 ms, log line 113
+    UE->>gNB: Msg1 PRACH, RAPID 48, PCAP frame 15698
+    gNB-->>UE: Msg2 RAR, C-RNTI 0xFF90, frame 15699
+    UE->>gNB: Msg3 RRCSetupRequest, frame 15705
+    gNB-->>UE: Msg4 RRCSetup, frame 15706
+    Note over UE: RRC_CONNECTED, log line 1628
+    UE-->>gNB: RRCSetupComplete generated, log line 1630
+    Note over gNB: RRCSetupComplete not captured
 ```
+
 
 *Dashed RRCSetupComplete arrow denotes UE-side generation only; successful delivery to the gNB was not observed.*
 
