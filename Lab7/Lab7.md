@@ -29,7 +29,7 @@ After this lab you should be able to:
 
 ## 2. Files Produced in This Lab
 
-All four logs come from the same session.
+All fmy logs come from the same session.
 
 | File | Purpose |
 |---|---|
@@ -150,7 +150,7 @@ with. If they do not, the UE will reach `RRC_CONNECTED` but will never obtain
 `oaitun_ue1`, and no UE-level KPM report will contain useful values.
 
 
-**Our environment and deviations (experiment notes, not changes to the instructions):** The OAI checkout was `~/openairinterface5g-v2.4.0` rather than `~/openairinterface5g`. GCC 13 was selected explicitly for the FlexRIC build, while system GCC was 15.2; CMake was 4.2.3. `E2_AGENT:STRING=ON` was verified. We appended the specified `e2_agent` stanza, and installed FlexRIC libraries under `/usr/local/lib/flexric/`. Our running Core actually advertised **MCC 001 / MNC 01 / TAC 1**, not the illustrative course-core values **208 / 95 / 40960**. The successful gNB run therefore used command-line overrides **MCC 1, MNC 1, TAC 1**, with AMF IP `192.168.70.132`, host IP `192.168.70.129`; the `gNB_ID` remained `0xe00`. Our `ue.conf` used IMSI `001010000000001` with its matching subscriber credentials, DNN `oai`, SST 1 and no specific SD (`0xffffff`); a `pdu_sessions` request was configured. No secret key or OPc is reproduced here. Earlier failed configurations were corrected before recording the final traffic experiment.
+**My environment and deviations (experiment notes, not changes to the instructions):** My OAI checkout was `~/openairinterface5g-v2.4.0` rather than `~/openairinterface5g`. GCC 13 was selected explicitly for the FlexRIC build, while system GCC was 15.2; CMake was 4.2.3. `E2_AGENT:STRING=ON` was verified. I appended the specified `e2_agent` stanza, and installed FlexRIC libraries under `/usr/local/lib/flexric/`. My running Core actually advertised **MCC 001 / MNC 01 / TAC 1**, not the illustrative course-core values **208 / 95 / 40960**. My successful gNB run therefore used command-line overrides **MCC 1, MNC 1, TAC 1**, with AMF IP `192.168.70.132`, host IP `192.168.70.129`; the `gNB_ID` remained `0xe00`. My `ue.conf` used IMSI `001010000000001` with its matching subscriber credentials, DNN `oai`, SST 1 and no specific SD (`0xffffff`); a `pdu_sessions` request was configured. No secret key or OPc is reproduced here. Earlier failed configurations were corrected before recording the final traffic experiment.
 
 ## 4. Start the System and Collect Data
 
@@ -204,7 +204,7 @@ sudo -E env RFSIMULATOR=server stdbuf -oL -eL ./nr-softmodem \
 
 The PLMN, TAC and AMF address in the configuration file are OAI's own CI values
 and do not match this course's core, so they are overridden on the command line.
-Match these to your own core rather than copying them:
+Match these to ymy own core rather than copying them:
 
 | Parameter | Value in the file | This course's core |
 |---|---|---|
@@ -216,7 +216,7 @@ Match these to your own core rather than copying them:
 Do not override `gNB_ID = 0xe00`; Task 1 uses it.
 
 > The numbers in the "This course's core" column above are only valid for this
-> particular course's Core. If you are running this lab against your own Core,
+> particular course's Core. If you are running this lab against ymy own Core,
 > or the Core has been rebuilt since the last session, re-check the AMF
 > address and the gNB's own address yourself (usually found in the Core's
 > configuration, or with `docker inspect`). Do not copy the numbers in this
@@ -270,7 +270,7 @@ ip -br addr show oaitun_ue1
 Record the UE IP address. Without this interface, Task 4 cannot be completed.
 
 
-**Results from our data collection:** `oaitun_ue1` was created with IPv4 **10.0.0.2/24**. The external DN was **192.168.70.135:5201**. A 4-packet ping via `oaitun_ue1` succeeded (0% loss, average **31.133 ms**). The final KPM session produced **100 UE-level KPM reports**, including an Idle sample (report 5), a DL sample (35) and a UL sample (85). The iperf3 client summaries were saved in `lab7-artifacts/iperf-dl.log` and `lab7-artifacts/iperf-ul.log`.
+**My data-collection results:** `oaitun_ue1` was created with IPv4 **10.0.0.2/24**. The external DN was **192.168.70.135:5201**. A 4-packet ping via `oaitun_ue1` succeeded (0% loss, average **31.133 ms**). The final KPM session produced **100 UE-level KPM reports**, including an Idle sample (report 5), a DL sample (35) and a UL sample (85). The iperf3 client summaries were saved in `lab7-artifacts/iperf-dl.log` and `lab7-artifacts/iperf-ul.log`.
 
 ![PDU-session interface](images/task4-pdu-session.png)
 
@@ -290,10 +290,10 @@ grep -nE 'gNB_ID|mcc =|mnc =|near_ric_ip_addr|sm_dir' ci-scripts/conf_files/gnb.
 Complete the table:
 
 ```text
-gNB_ID (hexadecimal) = ______
-MCC = ______    MNC = ______
-Near-RT RIC IP = ______
-SM library path = ______
+gNB_ID (hexadecimal) = 0xe00
+MCC = 208    MNC = 99
+Near-RT RIC IP = 127.0.0.1
+SM library path = /usr/local/lib/flexric/
 ```
 
 The gNB ID is hexadecimal, but the RIC and xApp print it in decimal. Convert it
@@ -304,7 +304,7 @@ printf '%d\n' 0xVALUE
 ```
 
 ```text
-gNB_ID in decimal = ______
+gNB_ID in decimal = 3584
 ```
 
 Briefly answer: how do a hexadecimal gNB ID and a decimal RIC Node ID identify
@@ -314,26 +314,7 @@ Scoring: completed table, 3 points; conversion command and output, 2 points;
 explanation, 3 points.
 
 
-**Our result (Task 1, Step 1):**
-
-```text
-gNB_ID (hexadecimal) = 0xe00
-MCC = 208    MNC = 99  (values in the supplied gNB config file)
-Near-RT RIC IP = 127.0.0.1
-SM library path = /usr/local/lib/flexric/
-```
-
-**Important:** The successful running gNB used **MCC 001 / MNC 01** via CLI overrides. The original configuration file still contains `mcc = 208; mnc = 99`. Thus this table reports the *configured file values*, while the RIC and xApp report the *actual run-time values*.
-
-Hex-to-decimal command and result:
-
-```bash
-printf '%d\n' 0xe00
-```
-
-```text
-3584
-```
+**My actual configuration:** The supplied config file contains MCC 208 and MNC 99, but I ran the gNB with MCC 001, MNC 01, and TAC 1 to match my 5G Core. My hexadecimal-to-decimal conversion command was `printf '%d\n' 0xe00`, which printed `3584`.
 
 **Answer:** `0xe00` in hexadecimal and `3584` in decimal are the same numeric gNB identifier, expressed in different bases. Matching values establish the same gNB identity across the gNB configuration, the RIC and the xApp.
 
@@ -353,9 +334,9 @@ grep -naEi 'E2 NODE|E2 AGENT|E2.?SETUP' lab7-artifacts/gnb.log
 Find and record:
 
 ```text
-E2 Agent initialization: RIC address and port = ______
-Line showing E2 SETUP-REQUEST tx = line ______
-Line showing E2 SETUP RESPONSE rx = line ______
+E2 Agent initialization: RIC address and port = 127.0.0.1:36421
+Line showing E2 SETUP-REQUEST tx = line 137
+Line showing E2 SETUP RESPONSE rx = line 148
 ```
 
 Submit one screenshot showing both the `tx` and the `rx` line. Briefly answer:
@@ -363,14 +344,6 @@ from the gNB's point of view, what do `tx` and `rx` mean here?
 
 Scoring: screenshot, 3 points; three fields, 2 points; explanation, 3 points.
 
-
-**Our result (Task 1, Step 2):**
-
-```text
-E2 Agent initialization: RIC address and port = 127.0.0.1:36421
-Line showing E2 SETUP-REQUEST tx = gnb.log line 137
-Line showing E2 SETUP RESPONSE rx = gnb.log line 148
-```
 
 **Answer:** `tx` means the gNB transmitted the E2 Setup Request to the RIC; `rx` means the gNB received the RIC's E2 Setup Response. The matching response verifies completion from the gNB side.
 
@@ -386,21 +359,21 @@ grep -naEi 'E2[ _-]SETUP[ _-]REQUEST|Accepting RAN function' lab7-artifacts/ric.
 Record:
 
 ```text
-RIC E2 SETUP-REQUEST rx = line ______
-PLMN reported by the RIC = ______
-Node ID reported by the RIC = ______
-RAN type reported by the RIC = ______
-One accepted RAN Function = ______
+RIC E2 SETUP-REQUEST rx = line 30
+PLMN reported by the RIC = 001.01 (shown as 1.1)
+Node ID reported by the RIC = 3584
+RAN type reported by the RIC = ngran_gNB
+One accepted RAN Function = ID 2 (ORAN-E2SM-KPM), line 31
 ```
 
 Complete this table:
 
 | E2 Setup event | Which log proves it | What it establishes |
 |---|---|---|
-| gNB transmits E2 Setup Request | | |
-| RIC receives E2 Setup Request | | |
-| RIC accepts advertised RAN Function(s) | | |
-| gNB receives E2 Setup Response | | |
+| gNB transmits E2 Setup Request | `gnb.log`, line 137 | The gNB initiates E2 Setup and advertises its capabilities. |
+| RIC receives E2 Setup Request | `ric.log`, line 30 | The RIC recognizes gNB 3584 and PLMN 001.01. |
+| RIC accepts advertised RAN Function(s) | `ric.log`, line 31 | KPM function ID 2 is accepted. |
+| gNB receives E2 Setup Response | `gnb.log`, line 148 | The gNB receives confirmation of E2 Setup. |
 
 Briefly answer:
 
@@ -412,23 +385,6 @@ Briefly answer:
 Scoring: screenshot, 2 points; five fields, 2 points; completed table, 2 points;
 two explanations, 3 points.
 
-
-**Our result (Task 1, Step 3):**
-
-```text
-RIC E2 SETUP-REQUEST rx = ric.log line 30
-PLMN reported by the RIC = 001.01 (displayed as PLMN 1.1)
-Node ID reported by the RIC = 3584
-RAN type reported by the RIC = ngran_gNB
-One accepted RAN Function = ID 2, ORAN-E2SM-KPM (ric.log line 31)
-```
-
-| E2 Setup event | Which log proves it | What it establishes |
-|---|---|---|
-| gNB transmits E2 Setup Request | `gnb.log`, line 137 | The gNB initiates the E2 association / capability advertisement. |
-| RIC receives E2 Setup Request | `ric.log`, line 30 | The RIC receives the request for node 3584, PLMN 001.01. |
-| RIC accepts advertised RAN Function(s) | `ric.log`, line 31 (KPM ID 2) | The RIC accepts the KPM capability. |
-| gNB receives E2 Setup Response | `gnb.log`, line 148 | E2 Setup completes from the gNB perspective. |
 
 **Answers:**
 
@@ -463,9 +419,9 @@ Highlight each one.
 Record:
 
 ```text
-Connected E2 nodes = ______
-nb_id reported by the xApp = ______
-Supported RAN Function IDs = ______
+Connected E2 nodes = 1
+nb_id reported by the xApp = 3584
+Supported RAN Function IDs = 2, 3, 142, 143, 144, 145, 146, 148
 ```
 
 Briefly answer below the screenshot:
@@ -478,15 +434,7 @@ Briefly answer below the screenshot:
 Scoring: screenshot with four items, 12 points; two explanations, 3 points.
 
 
-**Our result (Task 2):**
-
-```text
-Connected E2 nodes = 1
-nb_id reported by the xApp = 3584
-Supported RAN Function IDs = 2, 3, 142, 143, 144, 145, 146, 148
-```
-
-`xapp-hw.log`: E42 Setup Request `tx` **line 22**, Response `rx` **line 23**, Connected Nodes **line 25**, E2 node information **line 26**. The Hello World output identifies PLMN **001 / 01** (`mcc 1`, `mnc 1`, two-digit MNC) and RAN type `ngran_gNB`. The supported function IDs are shown in the full output.
+**My xApp log:** E42 Setup Request at `xapp-hw.log` line 22, response at line 23, one connected node at line 25, and node identity (MCC 001, MNC 01, `ngran_gNB`) at line 26.
 
 **Answers:**
 
@@ -536,8 +484,8 @@ echo "$UE_IP"
 ```
 
 ```text
-External DN IP = ______
-UE IP = ______
+External DN IP = 192.168.70.135
+UE IP = 10.0.0.2
 ```
 
 > **Both variables exist only in the terminal that set them.** The `iperf3`
@@ -587,7 +535,7 @@ grep -n -A 10 'UE ID type' lab7-artifacts/xapp-kpm.log | less
 > `lab7-artifacts/xapp-kpm.log` first so the two runs do not mix.
 
 
-**Our traffic session:** KPM xApp monitored **100** sequential UE-level reports. We used the same PDU session and E2 connection for the three traffic conditions. `iperf3 -R` produced DL traffic; normal `iperf3` produced UL traffic. The recorded traffic log summaries are referenced in Task 4.
+**My traffic session:** KPM xApp monitored **100** sequential UE-level reports. I used the same PDU session and E2 connection for the three traffic conditions. `iperf3 -R` produced DL traffic; normal `iperf3` produced UL traffic. The recorded traffic log summaries are referenced in Task 4.
 
 ## 9. Task 3: KPM Subscription and Indication — 20 points
 
@@ -605,8 +553,8 @@ Find lines equivalent to:
 Record:
 
 ```text
-RAN_FUNC_ID used = ______
-Which Service Model is that ID? = ______
+RAN_FUNC_ID used = 2
+Which Service Model is that ID? = ORAN-E2SM-KPM
 ```
 
 Submit one screenshot containing both lines. Seeing more than one
@@ -619,14 +567,7 @@ What does the subscription here add that E2 Setup did not already prove?
 Scoring: screenshot, 4 points; two fields, 2 points; explanation, 4 points.
 
 
-**Our result (Task 3, Step 1):**
-
-```text
-RAN_FUNC_ID used = 2
-Which Service Model is that ID? = ORAN-E2SM-KPM
-Subscription Request tx = xapp-kpm.log line 26
-Subscription Response rx = xapp-kpm.log line 27
-```
+**My log evidence:** `xapp-kpm.log`, line 26 (subscription request), line 27 (subscription response).
 
 **Answer:** E2 Setup acceptance establishes that the gNB advertises and the RIC accepts the **KPM service model as a capability**. A successful xApp subscription additionally establishes that the xApp has requested and the RIC accepted an ongoing KPM measurement stream. Only subsequent indications prove real measurements were delivered.
 
@@ -657,7 +598,7 @@ Briefly answer:
 Scoring: screenshot, 4 points; two explanations, 6 points.
 
 
-**Our result (Task 3, Step 2):**
+**My evidence (Task 3, Step 2):**
 
 `xapp-kpm.log` **line 30** is the first `KPM ind_msg`, and **line 31** identifies UE type `gNB` with `amf_ue_ngap_id = 4`; the report contains:
 
@@ -686,21 +627,13 @@ Select one representative UE-level report per condition and complete:
 
 | Condition | `DRB.UEThpDl` | `DRB.UEThpUl` | `RRU.PrbTotDl` | `RRU.PrbTotUl` | Report number |
 |---|---:|---:|---:|---:|---:|
-| Idle | | | | | |
-| DL (`-R`) | | | | | |
-| UL (no `-R`) | | | | | |
+| Idle | 0.00 kbps | 0.00 kbps | 0% | 0% | 5 |
+| DL (`-R`) | 24830.20 kbps | 174.46 kbps | 23% | 3% | 35 |
+| UL (no `-R`) | 95.07 kbps | 12523.71 kbps | 0% | 51% | 85 |
 
 Scoring: completed table with three conditions, 7 points; report numbers
 identified, 3 points.
 
-
-**Our completed table (Task 4, Step 1; all reports from one KPM run):**
-
-| Condition | `DRB.UEThpDl` | `DRB.UEThpUl` | `RRU.PrbTotDl` | `RRU.PrbTotUl` | Report number |
-|---|---:|---:|---:|---:|---:|
-| Idle | 0.00 kbps | 0.00 kbps | 0% | 0% | 5 |
-| DL (`-R`) | 24830.20 kbps | 174.46 kbps | 23% | 3% | 35 |
-| UL (no `-R`) | 95.07 kbps | 12523.71 kbps | 0% | 51% | 85 |
 
 Log evidence: Idle report **5**, lines **74–83**; DL report **35**, lines **404–413**; UL report **85**, lines **954–963**. These reports were selected because they represent the three distinct traffic phases; throughput/PRB direction also corroborates the assignment.
 
@@ -713,7 +646,7 @@ the matching iperf3 summary. Briefly explain which values show that the
 direction is downlink.
 
 
-**Our result (Task 4, Step 2 – Downlink):** KPM report **35** (`xapp-kpm.log` lines **404–413**) shows **DRB.UEThpDl = 24830.20 kbps** and **RRU.PrbTotDl = 23%**, compared with **DRB.UEThpUl = 174.46 kbps** and **RRU.PrbTotUl = 3%**. This clearly identifies the high-throughput direction as **downlink**.
+**My result (Task 4, Step 2 – Downlink):** KPM report **35** (`xapp-kpm.log` lines **404–413**) shows **DRB.UEThpDl = 24830.20 kbps** and **RRU.PrbTotDl = 23%**, compared with **DRB.UEThpUl = 174.46 kbps** and **RRU.PrbTotUl = 3%**. This clearly identifies the high-throughput direction as **downlink**.
 
 The matching reverse-mode `iperf3` summary shows **21.5 Mbit/s sender**, **21.1 Mbit/s receiver**, and **154 TCP retransmissions** (receiver received **75.5 MBytes**).
 
@@ -728,7 +661,7 @@ the matching iperf3 summary. Briefly explain which values show that the
 direction is uplink.
 
 
-**Our result (Task 4, Step 3 – Uplink):** KPM report **85** (`xapp-kpm.log` lines **954–963**) shows **DRB.UEThpUl = 12523.71 kbps** and **RRU.PrbTotUl = 51%**, versus **DRB.UEThpDl = 95.07 kbps** and **RRU.PrbTotDl = 0%**. The dominant traffic direction is therefore **uplink**.
+**My result (Task 4, Step 3 – Uplink):** KPM report **85** (`xapp-kpm.log` lines **954–963**) shows **DRB.UEThpUl = 12523.71 kbps** and **RRU.PrbTotUl = 51%**, versus **DRB.UEThpDl = 95.07 kbps** and **RRU.PrbTotDl = 0%**. The dominant traffic direction is therefore **uplink**.
 
 The matching normal-mode `iperf3` summary shows **10.0 Mbit/s sender**, **8.59 Mbit/s receiver**, and **86 TCP retransmissions** (receiver received **32.8 MBytes**).
 
@@ -751,7 +684,7 @@ Do not expect the KPM throughput and the iperf3 throughput to be numerically
 equal. They are measured at different layers over different time windows.
 
 
-**Our comparison (Task 4, Step 4):** Idle throughput and PRB usage were essentially zero. During DL traffic, DL throughput rose to **24.83 Mbit/s** with **23% DL PRBs**; during UL traffic, UL throughput rose to **12.52 Mbit/s** with **51% UL PRBs**. The clearest changes were **`DRB.UEThpDl` and `RRU.PrbTotDl` for DL** and **`DRB.UEThpUl` and `RRU.PrbTotUl` for UL**. The lower measured UL throughput is consistent with the DL-heavy TDD resource configuration. Small opposite-direction throughput is expected from acknowledgements and control signaling; throughput measured by iperf3 and KPM is not directly equal because of layer and sampling-window differences.
+**My comparison (Task 4, Step 4):** Idle throughput and PRB usage were essentially zero. During DL traffic, DL throughput rose to **24.83 Mbit/s** with **23% DL PRBs**; during UL traffic, UL throughput rose to **12.52 Mbit/s** with **51% UL PRBs**. The clearest changes were **`DRB.UEThpDl` and `RRU.PrbTotDl` for DL** and **`DRB.UEThpUl` and `RRU.PrbTotUl` for UL**. The lower measured UL throughput is consistent with the DL-heavy TDD resource configuration. Small opposite-direction throughput is expected from acknowledgements and control signaling; throughput measured by iperf3 and KPM is not directly equal because of layer and sampling-window differences.
 
 ## 11. Task 5: Assemble the Procedure and Find Its Boundary — 15 points
 
@@ -773,14 +706,14 @@ Include these messages in the correct order and direction:
 6. RIC Subscription Response
 7. RIC Indication carrying a KPM report (mark that it repeats periodically)
 
-Label every message with your own evidence: a log file and a line number.
+Label every message with ymy own evidence: a log file and a line number.
 You may draw by hand or use Mermaid, draw.io, or another tool.
 
 Scoring: correct order, 3 points; correct directions and endpoints, 2 points;
 evidence labelled on every message, 2 points.
 
 
-**Our MSC (Task 5, Step 1):**
+**My MSC (Task 5, Step 1):**
 
 ```mermaid
 sequenceDiagram
@@ -812,39 +745,30 @@ Complete this table. Every row needs a specific log line as evidence.
 
 | Claim | True in this lab? | Your evidence |
 |---|---|---|
-| The gNB supports the KPM Service Model | | |
-| The RIC knows this gNB exists | | |
-| An xApp receives KPM measurements from this gNB | | |
-| An xApp changed the gNB scheduler | | |
+| The gNB supports the KPM Service Model | Yes | `ric.log`, line 31, RAN Function ID 2 accepted |
+| The RIC knows this gNB exists | Yes | `ric.log`, line 30, Node ID 3584 and PLMN 001.01 |
+| An xApp receives KPM measurements from this gNB | Yes | `xapp-kpm.log`, lines 30–31, first UE-level indication |
+| An xApp changed the gNB scheduler | No control observed | No `RIC CONTROL REQUEST` in the four checked logs; see Step 3 screenshot |
 
-
-**Our completed table (Task 5, Step 2):**
-
-| Claim | True in this lab? | Your evidence |
-|---|---|---|
-| The gNB supports the KPM Service Model | Yes | `ric.log` line **31**, acceptance of RAN Function **2**; supported IDs in `xapp-hw.log` line **27** (line number from observed full output; the short grep screenshot shows identity at line 26) |
-| The RIC knows this gNB exists | Yes | `ric.log` line **30**: PLMN **001.01**, Node ID **3584**, `ngran_gNB` |
-| An xApp receives KPM measurements from this gNB | Yes | `xapp-kpm.log` lines **30–31**, first UE-level indication and UE ID; report **35** at line **404** |
-| An xApp changed the gNB scheduler | No evidence of control in this session | No `RIC CONTROL REQUEST` or `CONTROL REQUEST tx` matches in the checked `xapp-kpm.log`, `xapp-hw.log`, `ric.log`, and `gnb.log` (terminal grep evidence) |
 
 *Note: The absent-control claim necessarily uses a documented negative search across the logs rather than a positive line number. This is a limitation of the requested evidence format, not a fabricated log entry.*
 
 ### Step 3: The message that never appeared — 3 points
 
-On your MSC from Step 1, mark the position where a **RIC Control Request**
+On ymy MSC from Step 1, mark the position where a **RIC Control Request**
 would appear if an xApp were controlling the gNB. Use a dashed arrow or a note
-to show that it did not occur in your run.
+to show that it did not occur in ymy run.
 
 Briefly answer: which log line proves that KPM data reached the xApp, and which
 **absent** event proves that no RAN control took place? Explain why the absence
 of that event is legitimate evidence in this lab.
 
 
-**Our answer (Task 5, Step 3):**
+**My answer (Task 5, Step 3):**
 
-The first actual KPM report is shown by **`xapp-kpm.log` line 30** (`1 KPM ind_msg`), and the immediately following UE report header at **line 31** identifies `amf_ue_ngap_id = 4`. The downlink and uplink reports at lines **404** and **954** demonstrate measurement delivery under traffic.
+My first recorded KPM report is shown by **`xapp-kpm.log` line 30** (`1 KPM ind_msg`), and the immediately following UE report header at **line 31** identifies `amf_ue_ngap_id = 4`. The downlink and uplink reports at lines **404** and **954** demonstrate measurement delivery under traffic.
 
-A **RIC Control Request** would be initiated by an xApp toward the RIC and carried onward over E2 toward the gNB. This is marked as a **hypothetical, absent event** in our MSC, not an actual transmitted message. A case-insensitive search across `xapp-kpm.log`, `xapp-hw.log`, `ric.log` and `gnb.log` for `RIC CONTROL REQUEST` / `CONTROL REQUEST tx` yielded **`No RIC Control Request found`**. In combination with the monitoring-only xApp and the successful receipt of KPM Indications, that negative evidence supports the scoped claim that no RAN-control action was observed during this recorded lab session. It does not prove that RAN control is impossible in general.
+A **RIC Control Request** would be initiated by an xApp toward the RIC and carried onward over E2 toward the gNB. This is marked as a **hypothetical, absent event** in my MSC, not an actual transmitted message. A case-insensitive search across `xapp-kpm.log`, `xapp-hw.log`, `ric.log` and `gnb.log` for `RIC CONTROL REQUEST` / `CONTROL REQUEST tx` yielded **`No RIC Control Request found`**. In combination with the monitoring-only xApp and the successful receipt of KPM Indications, that negative evidence supports the scoped claim that no RAN-control action was observed during this recorded lab session. It does not prove that RAN control is impossible in general.
 
 ![Negative RIC Control Request search](images/task5-control-request-absence.png)
 
